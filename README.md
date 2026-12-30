@@ -86,6 +86,9 @@ Push a version tag. GitHub Actions tests, builds and publishes both images:
 
 `v0.*` and suffixed tags such as `v1.0.0-rc1` are marked as pre-releases.
 
+You can also create the release on GitHub with a new `v*` tag. The workflow then
+adds the images a few minutes later, and you choose the pre-release setting yourself.
+
 ## License
 
 [MIT](LICENSE). The firmware images also contain pico-sdk, TinyUSB,

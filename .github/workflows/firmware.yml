@@ -49,6 +49,12 @@ jobs:
         run: |
           gh run download "$GITHUB_RUN_ID" -n firmware -D dist
           (cd dist && sha256sum -c SHA256SUMS)
+          # A release made in the web UI already exists: keep its text and
+          # settings, and only add the files.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            exit 0
+          fi
           # v0.x and tags like v1.0-rc1 are marked as pre-releases.
           case "$TAG" in v0.*|*-*) pre=--prerelease ;; *) pre= ;; esac
           gh release create "$TAG" dist/* --verify-tag --generate-notes --title "$TAG" $pre
